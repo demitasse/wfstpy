@@ -9,20 +9,18 @@ from . import Wfst, TropicalWeight
 
 def to_fsm_format_walk(wfst, map_syms=False, map_states=False):
     s = wfst.get_start()
-    if map_states:
-        s_map = CallableDict()
-        s_map[s] = len(s_map)
-    else:
-        s_map = lambda x:x
+    s_map = {s: 0} if map_states else lambda state: state
     s_queue = [s]
     finals = []
-    if map_syms:
-        sym_map = CallableDict()
-        sym_map[None] = 0
-    else:
-        sym_map = lambda x:x
+    sym_map = {None: 0} if map_syms else lambda symbol: symbol
     s_done = set()
-    #ARCS STARTING WITH START STATE
+
+    def map_state(state):
+        return s_map[state] if map_states else s_map(state)
+
+    def map_symbol(symbol):
+        return sym_map[symbol] if map_syms else sym_map(symbol)
+
     while s_queue:
         s = s_queue.pop(0)
         s_done.add(s)
@@ -38,17 +36,24 @@ def to_fsm_format_walk(wfst, map_syms=False, map_states=False):
                 sym_map[arc.ilabel] = len(sym_map)
             if map_syms and arc.olabel not in sym_map:
                 sym_map[arc.olabel] = len(sym_map)
-            yield "\t".join(map(str, [s_map(s),
-                                      s_map(arc.next_state),
-                                      sym_map(arc.ilabel),
-                                      sym_map(arc.olabel),
-                                      arc.weight]))
-    #FINAL STATES
+            yield "\t".join(
+                map(
+                    str,
+                    [
+                        map_state(s),
+                        map_state(arc.next_state),
+                        map_symbol(arc.ilabel),
+                        map_symbol(arc.olabel),
+                        arc.weight,
+                    ],
+                )
+            )
+
     for s in finals:
         if wfst.get_finalweight(s) == wfst.W.one():
-            yield str(s_map(s))
+            yield str(map_state(s))
         else:
-            yield str("\t".join(map(str, [s_map(s), wfst.get_finalweight(s)])))
+            yield "\t".join(map(str, [map_state(s), wfst.get_finalweight(s)]))
 
 
 def from_fsm_format(lines: Iterable[str],

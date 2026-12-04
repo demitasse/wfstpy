@@ -66,7 +66,7 @@ def _nbest(rwfst, phi, n):
         else:
             return rwfst.W.zero()
 
-    class ComparableState(object):
+    class ComparableState:
         def __init__(self, state):
             self.state = state
 

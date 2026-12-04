@@ -29,6 +29,16 @@ class TestAlgorithms(unittest.TestCase):
                 b = walk_all(expected_nbest_wfst)
                 self.assertEqual(a, b)
 
+    def test_to_fsm_format_mapping(self):
+        wfst = from_fsm_format(
+            ["0 1 a b 2\n", "1\n"],
+            semiring=TropicalWeight,
+        )
+
+        lines = list(to_fsm_format_walk(wfst, map_syms=True, map_states=True))
+
+        self.assertEqual(lines, ["0\t1\t1\t2\t2.0", "1"])
+
 
 if __name__ == '__main__':
     unittest.main()

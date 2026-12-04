@@ -1,25 +1,17 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-"""Simple implementation of a Weighted Finite State Transducer
-
-"""
+"""Simple implementation of a Weighted Finite State Transducer."""
 from typing import Optional
 from uuid import uuid4
 from collections import namedtuple
 
 
 #SEMIRING
-class TropicalWeight(object):
-    def __init__(self, value: Optional[float]=None):
+class TropicalWeight:
+    def __init__(self, value: Optional[float] = None):
         self._value = value
 
     @classmethod
     def zero(cls):
         return cls(float("inf"))
-
-    @classmethod
-    def one(cls):
-        return cls(float(0.0))
 
     @classmethod
     def one(cls):
@@ -52,14 +44,14 @@ class TropicalWeight(object):
         return str(self._value)
 
     def __repr__(self):
-        return "{}({})".format(type(self).__name__, self._value)
+        return f"{type(self).__name__}({self._value})"
 
 
 Arc = namedtuple("Arc", ["ilabel", "olabel", "weight", "next_state"])
 State = namedtuple("State", ["arcs", "weight"])
 
 
-class Wfst(object):
+class Wfst:
     """Note: Weight instances are not checked against semiring
     """
     def __init__(self, semiring=TropicalWeight):
