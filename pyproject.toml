@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wfst"
+version = "0.1.1"
+description = "Weighted Finite State Transducers"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT OR Apache-2.0"
+authors = [
+    { name = "Daniel van Niekerk", email = "dvn.demitasse@gmail.com" },
+]
+keywords = ["wfst", "fst", "weighted-finite-state-transducer"]
+
+[project.urls]
+Repository = "https://github.com/demitasse/wfstpy"
+
+[project.scripts]
+wfst_print = "wfst.cli:wfst_print"
+
+[tool.setuptools.packages.find]
+include = ["wfst*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+

@@ -10,6 +10,11 @@ from [OpenFST](http://www.openfst.org) to Python 3.
 ## Running tests
 
 ```bash
-python setup.py test
+uv run --with pytest pytest
+```
 
+## Building
+
+```bash
+uv build
 ```
